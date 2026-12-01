@@ -57,7 +57,11 @@ svg text{font-family:Figtree,system-ui,sans-serif;paint-order:stroke;stroke:var(
 .role{color:var(--mute);margin:2px 0 10px}
 ul.pts{margin:0;padding-left:20px}
 ul.pts li{margin:6px 0;max-width:80ch}
+.projs{display:grid;gap:22px}
+.proj p{margin:0 0 10px}
+.link{font-weight:600;text-underline-offset:4px}
 .proj{background:var(--panel);border-radius:14px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.proj .pts{margin-bottom:12px}
 .pipe{display:flex;align-items:center;gap:0;flex-wrap:nowrap}
 .pipe span{flex:1;text-align:center;font-size:14px;font-weight:600;padding:12px 6px;border:3px solid var(--ink);border-radius:10px;background:var(--bg)}
 .pipe em{flex:0 0 26px;height:4px;background:var(--amber)}
@@ -80,7 +84,7 @@ footer{font-size:14px;color:var(--mute);padding:20px max(5vw,16px)}
 <body>
 <nav><div class="wrap">
   <a class="me" href="#top">Dilip Ganesh</a>
-  <a href="#about">About</a><a href="#experience">Experience</a><a href="#project">Project</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  <a href="#about">About</a><a href="#experience">Experience</a><a href="#project">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
 </div></nav>
 
 <header class="band" id="top"><div class="wrap">
@@ -161,16 +165,54 @@ footer{font-size:14px;color:var(--mute);padding:20px max(5vw,16px)}
 </div></section>
 
 <section class="band" id="project"><div class="wrap">
-  <h2>Project</h2>
-  <div class="proj">
-    <div>
-      <h3>Real-time event pipeline</h3>
-      <p class="role">Apache Kafka · Node.js · Docker</p>
-      <p style="margin:0">A fault-tolerant, distributed producer/consumer pipeline with zero message loss across all test runs. Topic partitioning and consumer-group offsets keep delivery ordered across services.</p>
-    </div>
-    <div class="pipe" aria-label="Producers to Kafka topic partitions to consumer group to services">
-      <span>Producers</span><em></em><span>Partitioned topic</span><em></em><span>Consumer group</span><em></em><span>Services</span>
-    </div>
+  <h2>Projects</h2>
+  <div class="projs">
+
+    <article class="proj">
+      <div>
+        <h3>Agent Sandbox Runner</h3>
+        <p class="role">Python · Kubernetes · gVisor · Terraform · AWS EKS</p>
+        <p>Give an AI agent a branch and get back an isolated, throwaway place to run it and try to break it. Each request gets its own namespace, a gVisor-sandboxed Job that clones the branch, a deny-all NetworkPolicy, CPU and memory quotas, a hard deadline and automatic cleanup.</p>
+        <ul class="pts">
+          <li>Untrusted code runs as non-root under gVisor with no capabilities, no service-account token and no route to the cloud metadata endpoint.</li>
+          <li>Terraform builds a VPC and EKS cluster with a tainted Spot node group that installs gVisor at boot, keeping many short runs cheap.</li>
+          <li>A reaper deletes every sandbox past its TTL, so a crashed agent leaks nothing. 22 automated tests.</li>
+        </ul>
+        <p><a class="link" href="https://github.com/Dilipvcu/agent-sandbox-runner">View on GitHub</a></p>
+      </div>
+      <div class="pipe" aria-label="Agent to runner API to sandbox namespace to gVisor job">
+        <span>Agent</span><em style="background:var(--red)"></em><span>Runner API</span><em style="background:var(--red)"></em><span>Namespace + policy</span><em style="background:var(--red)"></em><span>gVisor Job</span>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>LLM Router</h3>
+        <p class="role">Python · OpenAI-compatible API · Prometheus · Kubernetes · air-gapped install</p>
+        <p>An OpenAI-compatible gateway that routes each request by price, latency or priority, retries with backoff, falls back between providers and tracks spend. It ships as one checksummed bundle that installs in a fully air-gapped cluster against in-cluster vLLM.</p>
+        <ul class="pts">
+          <li>In a load test where the cheaper provider failed 20% of calls, 2,000 of 2,000 requests succeeded and 80% still went to the cheaper provider.</li>
+          <li>Circuit breakers, per-provider concurrency limits that spill over instead of queueing, streaming, API keys, and cost and latency metrics.</li>
+          <li>The same code runs in the cloud, self-hosted or air-gapped; only the config changes. 20 automated tests.</li>
+        </ul>
+        <p><a class="link" href="https://github.com/Dilipvcu/llm-router">View on GitHub</a></p>
+      </div>
+      <div class="pipe" aria-label="Agents to router to providers">
+        <span>Agents</span><em></em><span>Router</span><em></em><span>Provider A</span><em></em><span>Fallback B</span>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>Real-time event pipeline</h3>
+        <p class="role">Apache Kafka · Node.js · Docker</p>
+        <p style="margin:0">A fault-tolerant, distributed producer/consumer pipeline with zero message loss across all test runs. Topic partitioning and consumer-group offsets keep delivery ordered across services.</p>
+      </div>
+      <div class="pipe" aria-label="Producers to Kafka topic partitions to consumer group to services">
+        <span>Producers</span><em style="background:var(--green)"></em><span>Partitioned topic</span><em style="background:var(--green)"></em><span>Consumer group</span><em style="background:var(--green)"></em><span>Services</span>
+      </div>
+    </article>
+
   </div>
 </div></section>
 
